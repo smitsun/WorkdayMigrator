@@ -1,0 +1,124 @@
+
+USER PROFILE SUMMARY (Based on prior conversations)
+
+CURRENT ROLE
+ETL QA Engineer / Data Conversion QA Specialist
+
+CORE RESPONSIBILITIES
+
+• Perform ETL testing and data conversion validation for healthcare/clinical accounts.
+• Validate source-to-target data migration and conversion accuracy.
+• Execute exit QA activities and document findings.
+• Investigate data discrepancies between source and converted systems.
+• Validate mapped codes, clinical data, immunization data, and healthcare records.
+• Write and execute complex SQL queries for data validation and reconciliation.
+• Compare record counts and identify mismatches across systems.
+• Analyze transformation logic and business rules.
+• Verify data integrity during migration and conversion projects.
+• Support black-box and report validation testing activities.
+• Create defect reports and coordinate issue resolution.
+• Document QA findings in Jira and project tracking systems.
+• Collaborate with developers, analysts, and team leads to resolve conversion issues.
+• Ensure clinical accounts progress without data discrepancies within project timelines.
+• Participate in data reconciliation and root-cause analysis.
+• Validate HL7-related healthcare data processing and reporting logic.
+• Review converted files and identify missing, blank, or incorrectly mapped values.
+• Perform data quality checks and support remediation efforts.
+• Assist in release validation and production readiness activities.
+• Maintain QA documentation and evidence.
+• Work with healthcare and clinical datasets during migration projects.
+
+TECHNICAL SKILLS
+
+SQL
+• Complex queries
+• Joins
+• Subqueries
+• Aggregations
+• Window functions
+• Row_Number()
+• Data validation queries
+• Reconciliation queries
+• Data quality analysis
+• Root-cause investigation
+
+ETL & DATA MIGRATION
+• ETL Testing
+• Data Conversion Testing
+• Data Migration Validation
+• Source-to-Target Validation
+• Data Mapping Verification
+• Data Reconciliation
+• Data Integrity Testing
+• Data Quality Validation
+• Transformation Rule Validation
+
+TESTING & QA
+• Functional Testing
+• Data Validation Testing
+• Regression Testing
+• Defect Management
+• Root Cause Analysis
+• Exit QA
+• UAT Support
+• Test Evidence Documentation
+
+HEALTHCARE DOMAIN
+• Clinical Data Validation
+• Healthcare Data Migration
+• HL7 Exposure
+• Immunization Data Validation
+• Medical Record Conversion Validation
+
+TOOLS & PLATFORMS
+• SQL Server
+• Jira
+• Excel
+• ETL Validation Tools
+• Reporting Validation Tools
+
+PYTHON (SELF-LEARNING & PROJECTS)
+• Python Fundamentals
+• Data Processing
+• File Handling
+• Pandas
+• SQLite
+• Data Analysis Concepts
+• AI Engineering Learning Path
+
+TECHNICAL PROJECTS
+
+1. Workday Data Migration, Conversion & Mapping Pipeline (Python, Pandas, Flask, openpyxl)
+   • Designed and developed a modular data migration engine simulating an M&A legacy database integration into the Workday HCM People Data Model.
+   • Built a custom Validator Module implementing schema validation rules, regex format validation (emails/phones), duplicate checking, and business logic (age restrictions, salary range checks) to split records into valid and quarantined datasets.
+   • Implemented a Transformer Module handling source-to-target field mapping, date standardization to YYYY-MM-DD, gender value translations, and lookup dictionaries mapping legacy departments to Workday Organizations.
+   • Programmed a Loader Module utilizing openpyxl to auto-compile and style standard Workday EIB (Enterprise Interface Builder) upload spreadsheets, and export Web Service-compliant JSON integration payloads.
+   • Built a Reconciliation & Audit Engine that generates detailed count reconciliations (Source vs. Converted vs. Quarantined) and compiles a comprehensive HTML Audit Change Log to establish automated exit QA evidence.
+   • Engineered a web-based responsive dark-mode control panel using a Flask backend and modern CSS/JS frontend showing interactive mappings, data quality charts, quarantined record logs, and download links.
+
+2. Customer Churn Prediction Platform (FastAPI, Streamlit, XGBoost, Scikit-Learn, Docker)
+   • Developed an end-to-end production-grade machine learning platform for customer churn prediction and business analytics.
+   • Built a multi-source data ingestion engine that extracts and merges customer demographics from CSV files with service details stored in a SQLite database.
+   • Engineered a robust preprocessing pipeline using scikit-learn for handling missing values, scaling numeric columns, and one-hot encoding categorical variables, serialized using joblib.
+   • Trained and compared classification models (Logistic Regression, Random Forest, XGBoost), evaluating accuracy, precision, recall, and ROC-AUC, saving the best classifier for inference.
+   • Designed a RESTful API backend using FastAPI to expose high-throughput classification (/predict) and health monitoring endpoints.
+   • Developed an interactive business analytics dashboard using Streamlit to display high-level KPIs, predictive insight charts, and individual customer churn risk scores.
+   • Containerized the entire architecture using Docker and Docker Compose to orchestrate FastAPI and Streamlit services seamlessly.
+
+3. Shifa Healthcare Education Monorepo (Flutter, React, Firebase, Cloud Firestore Rules)
+   • Developed a cross-platform healthcare education monorepo containing a medical student mobile app and an administrative control panel.
+   • Built a mobile application using Flutter for Android/iOS with video lecture playback, streak tracking, bookmarks, note-taking, search, and offline compatibility.
+   • Created an administrative dashboard using React to manage subjects, chapters, and video lectures.
+   • Implemented a secure Firebase backend, designing schemas in Cloud Firestore, setting up Authentication, and defining granular Firestore and Storage security rules for access control.
+
+PROFESSIONAL STRENGTHS
+
+• Strong analytical and problem-solving skills.
+• High attention to detail.
+• Data quality focused mindset.
+• Experience investigating complex conversion issues.
+• Strong documentation skills.
+• Ability to collaborate across teams.
+• Quick learner with interest in AI, Python, Data Engineering, and Analytics.
+• Experience working in healthcare-related data environments.
+• Ability to understand business rules and transformation logic.

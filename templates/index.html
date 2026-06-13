@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workday Migrator - EIB Data Migration & Reconciliation Engine</title>
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Sleek Stylesheets -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  
+  <!-- Chart.js for beautiful analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header>
+      <div class="logo-section">
+        <h1><i class="fa-solid fa-arrows-split-up-and-left"></i> WorkdayMigrator</h1>
+        <p>Pre-load Data Transformation, Validation, and Reconciliation Platform</p>
+      </div>
+      <button class="badge-bridge-btn" id="openBridgeBtn">
+        <i class="fa-solid fa-briefcase"></i> Candidate Qualifications Bridge
+      </button>
+    </header>
+    
+    <!-- Stepper Workflow -->
+    <div class="stepper" id="stepper">
+      <div class="step active" id="step1">
+        <div class="step-num">1</div>
+        <div class="step-label">Upload Data</div>
+      </div>
+      <div class="step" id="step2">
+        <div class="step-num">2</div>
+        <div class="step-label">Schema Mapping</div>
+      </div>
+      <div class="step" id="step3">
+        <div class="step-num">3</div>
+        <div class="step-label">Pre-load QA</div>
+      </div>
+      <div class="step" id="step4">
+        <div class="step-num">4</div>
+        <div class="step-label">Reconcile & Load</div>
+      </div>
+    </div>
+    
+    <!-- Main Content Layout -->
+    <div class="dashboard-grid">
+      
+      <!-- Left side: Control Panel -->
+      <aside class="control-panel">
+        
+        <!-- Upload Card -->
+        <div class="card" id="uploadCard">
+          <h2><i class="fa-solid fa-cloud-arrow-up"></i> Data Ingestion</h2>
+          <div class="upload-zone" id="dropzone">
+            <i class="fa-solid fa-file-csv"></i>
+            <p>Drag & drop legacy HR file here</p>
+            <p style="font-size:0.75rem; margin-top:5px; color:var(--text-muted);">Supports .csv, .xlsx</p>
+            <input type="file" id="fileInput" class="file-input" accept=".csv,.xlsx">
+          </div>
+          <button class="btn btn-secondary" id="useDefaultBtn">
+            <i class="fa-solid fa-database"></i> Load Mock Acquisition Data
+          </button>
+          
+          <div class="active-file-display" id="activeFileDisplay">
+            <i class="fa-solid fa-file-invoice"></i>
+            <div class="active-file-info">
+              <h4 id="activeFileName">legacy_employees.csv</h4>
+              <p id="activeFileSize">0 KB</p>
+            </div>
+            <i class="fa-solid fa-circle-check" style="color:var(--success); font-size:1.1rem;"></i>
+          </div>
+        </div>
+        
+        <!-- Pipeline Actions Card -->
+        <div class="card" id="actionsCard">
+          <h2><i class="fa-solid fa-gears"></i> Engine Controls</h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 15px;">
+            Executes schema transformations and filters data through validation checks.
+          </p>
+          <button class="btn btn-primary" id="runPipelineBtn" disabled>
+            <i class="fa-solid fa-play"></i> Run Migration Engine
+          </button>
+          <button class="btn btn-secondary" id="resetBtn" disabled>
+            <i class="fa-solid fa-rotate-left"></i> Reset Pipeline
+          </button>
+        </div>
+        
+      </aside>
+      
+      <!-- Right side: Workspaces & Analytics -->
+      <main class="display-area">
+        
+        <!-- Metrics Summary Cards -->
+        <section class="stats-grid">
+          <div class="stat-card source">
+            <div class="stat-label">Source Records</div>
+            <div class="stat-value" id="metricSourceCount">-</div>
+          </div>
+          <div class="stat-card valid">
+            <div class="stat-label">Successfully Converted</div>
+            <div class="stat-value" id="metricValidCount">-</div>
+          </div>
+          <div class="stat-card quarantine">
+            <div class="stat-label">Quarantined (Errors)</div>
+            <div class="stat-value" id="metricQuarantineCount">-</div>
+          </div>
+          <div class="stat-card rate">
+            <div class="stat-label">Data Quality Score</div>
+            <div class="stat-value" id="metricSuccessRate">-</div>
+          </div>
+        </section>
+        
+        <!-- Workspace Tabs -->
+        <div class="card" style="flex-grow: 1; display:flex; flex-direction:column; min-height:550px;">
+          <div class="tabs-header">
+            <button class="tab-btn active" data-tab="schemaTab">Source-to-Target Mappings</button>
+            <button class="tab-btn" data-tab="diagnosticsTab" id="diagnosticsTabBtn" disabled>Validation Diagnostics</button>
+            <button class="tab-btn" data-tab="logsTab" id="logsTabBtn" disabled>Transformation Logs</button>
+            <button class="tab-btn" data-tab="exportTab" id="exportTabBtn" disabled>EIB Output & Export</button>
+          </div>
+          
+          <!-- Tab Panel: Schema Mappings -->
+          <div class="tab-content active" id="schemaTab">
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:15px;">
+              Configure field mappings matching source legacy parameters to Workday EIB target fields. 
+              The system reads current parameters from mappings config.
+            </p>
+            <div class="mapping-table-container">
+              <table class="mapping-table">
+                <thead>
+                  <tr>
+                    <th>Source Legacy Column</th>
+                    <th>Target Workday EIB Column</th>
+                    <th>Transformation Status</th>
+                  </tr>
+                </thead>
+                <tbody id="mappingTableBody">
+                  <!-- JS dynamically populates this -->
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:15px; display:flex; justify-content: flex-end;">
+              <button class="btn btn-primary" id="saveMappingBtn" style="width:auto; padding: 10px 24px;">
+                <i class="fa-solid fa-floppy-disk"></i> Save Configuration
+              </button>
+            </div>
+          </div>
+          
+          <!-- Tab Panel: Validation Diagnostics (Quarantine list + Charts) -->
+          <div class="tab-content" id="diagnosticsTab">
+            <div class="charts-grid">
+              <div class="chart-card">
+                <h3>Validation Categories breakdown</h3>
+                <div class="chart-wrapper">
+                  <canvas id="errorDistributionChart"></canvas>
+                </div>
+              </div>
+              <div class="chart-card">
+                <h3>Overall Data Health Integrity</h3>
+                <div class="chart-wrapper">
+                  <canvas id="healthRadialChart"></canvas>
+                </div>
+              </div>
+            </div>
+            
+            <h3 style="font-family:var(--font-display); font-size:1.2rem; color:#fff; margin:20px 0 10px 0;">
+              Quarantined Discrepancies (<span id="quarantineCountBadge">0</span>)
+            </h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:15px;">
+              These records failed structural or business rule validations and were excluded from loading.
+            </p>
+            <div class="quarantine-list" id="quarantineList">
+              <!-- JS dynamically populates this -->
+            </div>
+          </div>
+          
+          <!-- Tab Panel: Transformation Logs -->
+          <div class="tab-content" id="logsTab">
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:15px;">
+              Audit trail showing data normalization rules applied to clean records (dates, country codes, gender matching).
+            </p>
+            <div class="transform-log-list" id="transformLogList">
+              <!-- JS dynamically populates this -->
+            </div>
+          </div>
+          
+          <!-- Tab Panel: EIB Output & Export -->
+          <div class="tab-content" id="exportTab">
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:15px;">
+              Data has been transformed and validated against the Workday People Data Model. Download your deliverables below.
+            </p>
+            
+            <div class="export-card-grid">
+              <div class="export-download-card eib">
+                <i class="fa-solid fa-file-excel"></i>
+                <h4>Workday EIB Spreadsheet</h4>
+                <p>Contains the formatted Worker EIB loads ready for import via Workday Enterprise Interface Builder.</p>
+                <a href="/api/download/eib" class="btn btn-primary" id="downloadEibBtn">
+                  <i class="fa-solid fa-download"></i> Download EIB Template
+                </a>
+              </div>
+              <div class="export-download-card report">
+                <i class="fa-solid fa-file-shield"></i>
+                <h4>Reconciliation Audit Trail</h4>
+                <p>HTML Reconciliation report providing audit evidence, record counts, and change logs for governance sign-off.</p>
+                <a href="/api/download/report" class="btn btn-primary" id="downloadReportBtn">
+                  <i class="fa-solid fa-download"></i> Download Audit Report
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Tab Panel: Loading state (spinner placeholder) -->
+          <div class="tab-content" id="loadingState">
+            <div class="spinner-container">
+              <div class="spinner"></div>
+              <p class="spinner-text" id="loadingText">Processing Migration Engine...</p>
+            </div>
+          </div>
+          
+          <!-- Tab Panel: Empty state -->
+          <div class="tab-content active" id="emptyState">
+            <div class="empty-state">
+              <i class="fa-solid fa-folder-open"></i>
+              <h4>No Dataset Ingested</h4>
+              <p>Upload a legacy HR roster CSV file or load the mock acquisition dataset to activate the migration pipeline engine.</p>
+            </div>
+          </div>
+          
+        </div>
+        
+      </main>
+      
+    </div>
+    
+  </div>
+  
+  <!-- Candidate Qualifications Slide-out Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <h2>Workday Data Migration Analyst Bridge</h2>
+      <button class="close-drawer" id="closeDrawerBtn">&times;</button>
+    </div>
+    
+    <div class="bridge-section">
+      <p style="font-weight:600; color:#fff;">
+        This project shows how your QA, testing, and SQL skills map to the requirements of the Workday Data Migration Analyst role.
+      </p>
+    </div>
+    
+    <div class="bridge-section">
+      <h3>1. Data Quality Assurance (QA)</h3>
+      <div class="bridge-item">
+        <h4>How it matches:</h4>
+        <p>In your QA role, you validate source-to-target accuracy. In this pipeline, the <strong>Validator Module</strong> runs automated checks similar to your ETL validation routines:</p>
+        <ul>
+          <li><strong>Completeness:</strong> Required fields presence (Birth Date, Hire Date, Email).</li>
+          <li><strong>Format Integrity:</strong> Validates formats (emails, phone regex).</li>
+          <li><strong>Domain logic:</strong> Age-at-hire validation (business rule of >=18 years).</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="bridge-section">
+      <h3>2. Data Mapping & Conversions</h3>
+      <div class="bridge-item">
+        <h4>How it matches:</h4>
+        <p>Workday load tools (EIBs) require rigid structures. The <strong>Transformer Module</strong> matches your skills in transforming logic and value maps:</p>
+        <ul>
+          <li><strong>Field Normalization:</strong> Maps legacy tags to Workday XML/Excel models.</li>
+          <li><strong>Standardization:</strong> Resolves inconsistent inputs (e.g. converting countries like "US", "United States" to ISO "USA").</li>
+          <li><strong>Reference Mappings:</strong> Matches legacy departments to Workday Orgs.</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="bridge-section">
+      <h3>3. Reconciliation & Audit Trail</h3>
+      <div class="bridge-item">
+        <h4>How it matches:</h4>
+        <p>A major focus of your profile is "data reconciliation" and "reconciliation queries". This platform compiles complete audit evidence:</p>
+        <ul>
+          <li><strong>Count Reconciliations:</strong> Compares source records read against loaded and quarantined records (Exit QA metrics).</li>
+          <li><strong>Transformation Log:</strong> Keeps a record of exactly what was modified, ensuring compliance and audit-trail logging.</li>
+          <li><strong>HTML Audit Evidence:</strong> Exports full sign-off reports.</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="bridge-section">
+      <h3>4. Python & Automation Skills</h3>
+      <div class="bridge-item">
+        <h4>How it matches:</h4>
+        <p>The job description requests Python and automation capabilities. This platform is built entirely using Python (Pandas/openpyxl) and provides:</p>
+        <ul>
+          <li><strong>EIB Excel Compilation:</strong> Automatically outputs styled Excel templates, matching actual Workday upload criteria.</li>
+          <li><strong>API Payload Readiness:</strong> Generates formatted JSON records representing Workday Web Services worker models.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Custom JS Application Logic -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

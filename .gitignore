@@ -1,0 +1,31 @@
+# Python temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+ENV/
+env/
+
+# Excel temporary / backup files
+~$*.xlsx
+~$*.xls
+
+# Local run outputs & uploads
+data/uploads/*
+data/outputs/*
+!data/uploads/.gitkeep
+!data/outputs/.gitkeep
+
+# IDE configs
+.vscode/
+.idea/
+
+# Local tests
+.pytest_cache/
+tests/test_eib_output.xlsx
+
+# System / OS files
+.DS_Store
+Thumbs.db
