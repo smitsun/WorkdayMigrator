@@ -29,3 +29,10 @@ tests/test_eib_output.xlsx
 # System / OS files
 .DS_Store
 Thumbs.db
+
+# Personal profile, resume, and job descriptions
+Job.txt
+Smit_Professional_Profile.txt
+Smit_Resume.md
+Smit_Resume.pdf
+
