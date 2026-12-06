@@ -20,7 +20,6 @@ class EIBLoader:
         Appends the transformed DataFrame rows into the 'Worker Data' sheet of the Excel EIB template.
         Applies cell formatting and saves the output.
         """
-        # Load workbook
         wb = openpyxl.load_workbook(self.template_path)
         
         if "Worker Data" not in wb.sheetnames:
@@ -28,10 +27,8 @@ class EIBLoader:
             
         ws = wb["Worker Data"]
         
-        # Read the headers from row 1
         headers = [ws.cell(row=1, column=col).value for col in range(1, ws.max_column + 1)]
         
-        # Define styling
         thin_border = Border(
             left=Side(style='thin', color='D9D9D9'),
             right=Side(style='thin', color='D9D9D9'),
@@ -44,12 +41,10 @@ class EIBLoader:
         if ws.max_row > 1:
             ws.delete_rows(2, ws.max_row - 1)
             
-        # Write transformed data
         for row_idx, record in enumerate(transformed_df.to_dict(orient="records"), start=2):
             for col_idx, col_name in enumerate(headers, start=1):
                 val = record.get(col_name, "")
                 
-                # Write to cell
                 cell = ws.cell(row=row_idx, column=col_idx, value=val)
                 cell.font = regular_font
                 cell.border = thin_border
@@ -71,7 +66,6 @@ class EIBLoader:
                 else:
                     cell.alignment = Alignment(horizontal="left")
                     
-            # Set row height
             ws.row_dimensions[row_idx].height = 20
             
         os.makedirs(os.path.dirname(output_path), exist_ok=True)

@@ -50,10 +50,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const step3 = document.getElementById('step3');
   const step4 = document.getElementById('step4');
 
-  // --- Initial Page Load ---
   fetchMappings();
 
-  // --- Qualifications Drawer ---
+  // Demo help
   openBridgeBtn.addEventListener('click', () => {
     drawerOverlay.classList.add('open');
     drawer.classList.add('open');
@@ -101,23 +100,20 @@ document.addEventListener('DOMContentLoaded', () => {
     useDefaultMock = true;
     currentFile = null;
     
-    activeFileName.textContent = 'legacy_employees.csv [Mock Scenario]';
-    activeFileSize.textContent = 'Acquisition Roster Dataset';
+    activeFileName.textContent = 'legacy_employees.csv';
+    activeFileSize.textContent = 'Sample HR records';
     activeFileDisplay.style.display = 'flex';
     
-    // Update controls
     runPipelineBtn.removeAttribute('disabled');
     resetBtn.removeAttribute('disabled');
     
-    // Update Stepper
     step1.classList.add('completed');
     step2.classList.add('active');
     
     // Switch to Schema Tab automatically
     switchTab('schemaTab');
     
-    // Notify
-    showNotification('Success', 'Mock dataset loaded successfully.', 'success');
+    showNotification('File ready', 'Sample data loaded.', 'success');
   });
 
   function handleSelectedFile(file) {
@@ -134,18 +130,16 @@ document.addEventListener('DOMContentLoaded', () => {
     activeFileSize.textContent = formatBytes(file.size);
     activeFileDisplay.style.display = 'flex';
     
-    // Update controls
     runPipelineBtn.removeAttribute('disabled');
     resetBtn.removeAttribute('disabled');
     
-    // Update Stepper
     step1.classList.add('completed');
     step2.classList.add('active');
     
     // Switch to Schema Tab
     switchTab('schemaTab');
     
-    showNotification('File Ingested', `Successfully uploaded ${file.name}`, 'success');
+    showNotification('File ready', `Uploaded ${file.name}`, 'success');
   }
 
   // --- Tab Navigation ---
@@ -259,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       const result = await response.json();
       if (result.status === 'success') {
-        showNotification('Success', 'Schema mapping configuration saved.', 'success');
+        showNotification('Mappings saved', 'Field mappings updated.', 'success');
         fetchMappings(); // Reload
       } else {
         showNotification('Error', result.error || 'Failed to save config', 'error');
@@ -279,7 +273,6 @@ document.addEventListener('DOMContentLoaded', () => {
     emptyState.classList.remove('active');
     switchTab('loadingState');
     
-    // Update Stepper
     step2.classList.add('completed');
     step3.classList.add('active');
     
@@ -321,14 +314,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // Render charts
         renderCharts(summary);
         
-        // Update Stepper to finish
         step3.classList.add('completed');
         step4.classList.add('active');
         step4.classList.add('completed');
         
         // Switch view to diagnostics
         switchTab('diagnosticsTab');
-        showNotification('Migration Finished', 'Data successfully validated & mapped. EIB generated.', 'success');
+        showNotification('Validation complete', 'Review the results or download the EIB workbook.', 'success');
       } else {
         // Error execution
         switchTab('schemaTab');

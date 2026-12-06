@@ -25,8 +25,6 @@ class DataExtractor:
         except Exception as e:
             raise IOError(f"Failed to read file {self.file_path}. Error: {str(e)}")
             
-        # Basic formatting and cleanup.
-        # Trim whitespace from all column headers.
         df.columns = [c.strip().lower() for c in df.columns]
         
         # Replace all NaN values with empty string and strip string values
