@@ -96,7 +96,7 @@ class ReconciliationEngine:
 
     def generate_html_report(self, summary_report: dict, output_path: str):
         """
-        Creates a beautifully styled static HTML report to present as audit evidence.
+        Write the reconciliation results to an HTML report.
         """
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
         
@@ -323,22 +323,22 @@ class ReconciliationEngine:
                         <div class="stat-val">{counts['quarantine_record_count']}</div>
                     </div>
                     <div class="stat-card">
-                        <div class="success">Migration Success Rate</div>
+                        <div class="success">Validation pass rate</div>
                         <div class="stat-val">{counts['success_rate_percentage']}%</div>
                     </div>
                 </div>
                 
                 <div class="grid-2">
                     <div class="panel">
-                        <h2>Data Quality Health Analysis</h2>
-                        <p style="color:#94a3b8; font-size: 0.9em;">Frequency of validation rule failures across legacy dataset.</p>
+                        <h2>Validation errors</h2>
+                        <p style="color:#94a3b8; font-size: 0.9em;">Number of failures by rule.</p>
                         <div style="margin-top: 25px;">
                             {err_distribution_html}
                         </div>
                     </div>
                     
                     <div class="panel">
-                        <h2>Data Quality Audit Metrics</h2>
+                        <h2>Validation pass rates</h2>
                         <table style="margin-top: 20px;">
                             <tr>
                                 <td>Data Completeness Score</td>
@@ -369,8 +369,8 @@ class ReconciliationEngine:
                 </div>
                 
                 <div class="panel" style="margin-bottom: 30px;">
-                    <h2>Transformation Change Log (Audit Trail)</h2>
-                    <p style="color:#94a3b8; font-size: 0.9em;">List of specific automatic conversion rules applied to source columns to conform to the Workday HCM People Data Model.</p>
+                    <h2>Field changes</h2>
+                    <p style="color:#94a3b8; font-size: 0.9em;">Source values and the values written to the EIB file.</p>
                     { f"<p style='color:#22c55e;'>No records required formatting adjustments.</p>" if not summary_report["transformation_audit_trail"] else f"""
                     <div style="max-height: 300px; overflow-y: auto;">
                         <table>
@@ -392,9 +392,9 @@ class ReconciliationEngine:
                 </div>
                 
                 <div class="panel">
-                    <h2>Quarantined Records & Discrepancies</h2>
-                    <p style="color:#94a3b8; font-size: 0.9em;">Records that failed validation and were excluded from the EIB loader payload. These require remediation by the data governance team.</p>
-                    { f"<p style='color:#22c55e;'>Zero records quarantined. All inputs successfully converted.</p>" if not summary_report["quarantine_audit_trail"] else f"""
+                    <h2>Quarantined records</h2>
+                    <p style="color:#94a3b8; font-size: 0.9em;">These records failed validation and were excluded from the export.</p>
+                    { f"<p style='color:#22c55e;'>All records passed validation.</p>" if not summary_report["quarantine_audit_trail"] else f"""
                     <div style="max-height: 400px; overflow-y: auto;">
                         <table>
                             <thead>

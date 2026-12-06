@@ -18,7 +18,6 @@ class TestWorkdayMigrationPipeline(unittest.TestCase):
     
     @classmethod
     def setUpClass(cls):
-        # Setup paths and configuration
         cls.test_dir = os.path.dirname(__file__)
         cls.project_root = os.path.abspath(os.path.join(cls.test_dir, '..'))
         
@@ -50,12 +49,10 @@ class TestWorkdayMigrationPipeline(unittest.TestCase):
         validator = DataValidator(self.config)
         valid_df, quarantine_df = validator.validate_dataframe(raw_df)
         
-        # Verify invalid records are filtered out
         self.assertFalse(valid_df.empty)
         self.assertFalse(quarantine_df.empty)
         
         # Total generated records is 20: 11 valid, 9 invalid
-        # Note: EMP001 (valid) + EMP015 (duplicate EMP001, so invalid) -> 11 valid, 9 invalid
         self.assertEqual(len(valid_df), 11)
         self.assertEqual(len(quarantine_df), 9)
         

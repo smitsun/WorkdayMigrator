@@ -32,11 +32,9 @@ class DataTransformer:
         transformed = {}
         emp_id = raw_record.get("emp_id", f"INDEX_{record_index}")
         
-        # 1. Schema Mapping & Value Conversions
         for legacy_col, target_col in self.field_mappings.items():
             val = raw_record.get(legacy_col, "")
             
-            # Perform specific transformations based on target field
             if target_col in ["Birth_Date", "Hire_Date"] and val:
                 standardized_val = self.standardize_date(val)
                 if standardized_val != val:
@@ -102,14 +100,12 @@ class DataTransformer:
                 transformed[target_col] = standardized_val
                 
             elif target_col == "Base_Salary" and val:
-                # Store as numeric format.
                 try:
                     cleaned_val = float(val)
                     transformed[target_col] = cleaned_val
                 except ValueError:
                     transformed[target_col] = val
             else:
-                # Default mapping (no specific logic)
                 transformed[target_col] = val
                 
         return transformed

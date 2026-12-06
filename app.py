@@ -4,7 +4,6 @@ import pandas as pd
 from flask import Flask, render_template, request, jsonify, send_file
 from werkzeug.utils import secure_filename
 
-# Import our migration core engine
 from src.core.extractor import DataExtractor
 from src.core.validator import DataValidator
 from src.core.transformer import DataTransformer
@@ -15,7 +14,6 @@ app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = os.path.join(os.getcwd(), 'data', 'uploads')
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024 # 16MB limit
 
-# Ensure necessary directories exist
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 os.makedirs(os.path.join(os.getcwd(), 'data', 'outputs'), exist_ok=True)
 
@@ -75,29 +73,22 @@ def upload_file():
         file.save(file_path)
         
     try:
-        # Run migration pipeline
-        # 1. Configuration
         mappings_cfg = get_mappings()
         
-        # 2. Extract
         extractor = DataExtractor(file_path)
         raw_df = extractor.extract()
         
-        # 3. Validate
         validator = DataValidator(mappings_cfg)
         valid_df, quarantine_df = validator.validate_dataframe(raw_df)
         
-        # 4. Transform
         transformer = DataTransformer(mappings_cfg)
         transformed_df = transformer.transform_dataframe(valid_df)
         transform_logs = transformer.get_logs()
         
-        # 5. Load
         loader = EIBLoader(TEMPLATE_FILE)
         loader.load_data(transformed_df, OUTPUT_EIB_FILE)
         loader.export_json_payloads(transformed_df, OUTPUT_PAYLOADS_FILE)
         
-        # 6. Reconcile
         reconciler = ReconciliationEngine(raw_df, valid_df, quarantine_df, transform_logs)
         report_summary = reconciler.save_report_json(RECON_JSON_FILE)
         reconciler.generate_html_report(report_summary, RECON_HTML_FILE)

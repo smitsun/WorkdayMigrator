@@ -57,7 +57,6 @@ class DataValidator:
         errors = []
         
         # 1. Required Fields Check
-        # First, let's map the raw row keys to the target field names to apply rules
         mapped_row = {}
         for legacy_col, target_col in self.field_mappings.items():
             mapped_row[target_col] = raw_row.get(legacy_col, "")
@@ -65,21 +64,17 @@ class DataValidator:
         required_fields = self.rules.get("required_fields", [])
         for field in required_fields:
             if not mapped_row.get(field) or mapped_row[field].strip() == "":
-                # Find the legacy column name for the error message
                 legacy_name = [k for k, v in self.field_mappings.items() if v == field][0]
                 errors.append(f"Missing required field: '{legacy_name}' (Target: {field})")
                 
-        # 2. Email Format Check
         email_val = mapped_row.get("Email_Address", "")
         if email_val and not self.validate_email(email_val):
             errors.append(f"Invalid email format: '{email_val}'")
             
-        # 3. Phone Format Check
         phone_val = mapped_row.get("Phone_Number", "")
         if phone_val and not self.validate_phone(phone_val):
             errors.append(f"Invalid phone format: '{phone_val}'")
             
-        # 4. Date Format Checks (DOB & Hire Date)
         dob_val = mapped_row.get("Birth_Date", "")
         dob_valid = False
         if dob_val:
@@ -107,7 +102,6 @@ class DataValidator:
                 elif age_at_hire > 100:
                     errors.append(f"Age at hire is {age_at_hire:.1f} years, which is implausible (>100)")
                     
-        # 6. Salary Range Checks
         sal_val = mapped_row.get("Base_Salary", "")
         if sal_val:
             try:

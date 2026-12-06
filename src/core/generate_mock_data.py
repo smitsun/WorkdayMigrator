@@ -36,7 +36,7 @@ def generate_csv_data(output_path):
         ["EMP012", "Richard", "Thomas", "M", "1982-02-28", "2013-12-05", "richard.thomas_at_example.com", "555-0107", "USA", "IT", "Support Specialist", "58000", "USD", "Annual"],
         # EMP013: Invalid DOB format (does not match YYYY-MM-DD)
         ["EMP013", "Charles", "Jackson", "M", "12/25/1984", "2011-05-15", "charles.j@example.com", "555-0108", "USA", "Administration", "Coordinator", "62000", "USD", "Annual"],
-        # EMP014: Age violation (under 18 or too old - let's do under 18: born 2015, hired 2020)
+        # EMP014: Under the minimum age at hire.
         ["EMP014", "Joseph", "White", "M", "2015-05-05", "2020-05-05", "joseph.w@example.com", "555-0109", "USA", "Pediatrics", "Intern", "25000", "USD", "Annual"],
         # EMP015: Duplicate Employee ID (duplicate of EMP001)
         ["EMP001", "Duplicate", "John", "M", "1985-05-12", "2010-06-01", "john.dup@example.com", "555-0100", "USA", "Cardiology", "Physician", "180000", "USD", "Annual"],
